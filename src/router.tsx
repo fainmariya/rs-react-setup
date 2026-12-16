@@ -1,0 +1,38 @@
+import { createBrowserRouter } from 'react-router';
+import { AboutPage } from './pages/AboutPage';
+import { CatalogPage } from './pages/CatalogPage';
+import { HomePage } from './pages/HomePage';
+import { ItemPage } from './pages/ItemPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { RootLayout } from './layouts/RootLayout';
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      {
+        element: <CatalogPage />,
+        path: 'catalog',
+        children: [
+          {
+            path: ':id',
+            element: <ItemPage />,
+          },
+        ],
+      },
+      {
+        index: true,
+        element: <HomePage />,
+      },
+      {
+        element: <AboutPage />,
+        path: 'about',
+      },
+      {
+        element: <NotFoundPage />,
+        path: '*',
+      },
+    ],
+  },
+]);

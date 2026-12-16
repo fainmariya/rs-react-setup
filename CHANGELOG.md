@@ -1,1 +1,129 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-14 — Router selection
+
+- **Did:** Compared React Router and TanStack Router.
+- **Options considered:** React Router, TanStack Router.
+- **Decision & justification:** I chose React Router
+  considering my current knowledge, the task deadline,
+  and ease of learning.
+- **Concepts explained:** SPA, routing, dynamic routes,
+  nested routes, Layout, Outlet, URL parameters,
+  router modes, and type safety.
+- **TODO:** Choose the React Router mode.
+
+## 2026-12-14 — React Router mode selection
+
+- **Did:** Compared React Router modes.
+- **Options considered:** Declarative Mode, Data Mode.
+- **Decision & justification:** I chose Data Mode
+  for more convenient data loading management
+  in the future.
+- **Concepts explained:** Loaders, component-based
+  data fetching, router-based data loading.
+- **TODO:** Configure routing and define the URL structure.
+
+## 2026-12-16 — URL schema selection
+
+- **Did:** Designed the URL schema for the character catalog.
+- **Options considered:** Path parameters, search parameters,
+  combined approach.
+- **Decision & justification:** I chose a combined approach
+  because the ID uniquely identifies a character, while
+  the search query and page number represent the current
+  catalog state.
+- **URL schema:**
+  - Catalog: `/catalog?name=&page=1`
+  - Character details: `/catalog/:id?name=&page=1`
+  - Both `name` and `page` are always present in the URL.
+  - Changing the search query resets the page to 1.
+  - Closing character details preserves the search query
+    and page number.
+- **Concepts explained:** Path parameters, search parameters,
+  URL as a single source of truth.
+- **TODO:** Define the nested route structure.
+
+## 2026-12-16 — Router configuration structure
+
+- **Did:** Defined where to store the router configuration.
+- **Options considered:** Configuration in main.tsx,
+  separate router.tsx file.
+- **Decision & justification:** I chose a separate
+  router.tsx file to avoid cluttering the application
+  entry point with routing configuration.
+- **Concepts explained:** Entry point, React Root,
+  StrictMode, Separation of Concerns.
+- **TODO:** Define the nested route hierarchy.
+
+## 2026-12-16 — Nested route structure
+
+- **Did:** Designed the route hierarchy.
+- **Options considered:** Flat routes, nested routes.
+- **Decision & justification:** I chose nested routes
+  because the parent catalog component can remain
+  mounted while the character details route changes.
+- **Concepts explained:** Nested routes, parent and
+  child routes, Outlet, mounting and re-rendering.
+- **TODO:** Configure the router.
+
+## 2026-12-16 — Home page selection
+
+- **Did:** Defined the root route behavior.
+- **Options considered:** Dedicated home page,
+  redirect to the catalog.
+- **Decision & justification:** I chose a dedicated
+  home page to welcome users and provide a brief
+  introduction to the character catalog.
+- **Concepts explained:** Index Route, Redirect.
+- **TODO:** Configure the character details route.
+
+## 2026-12-16 — Folder structure selection
+
+- **Did:** Defined the project folder structure.
+- **Options considered:** Flat structure,
+  grouping files by responsibility.
+- **Decision & justification:** I chose to group
+  files by responsibility to keep the project
+  clear and organized, even though the application
+  is relatively small.
+- **Concepts explained:** Folder structure,
+  Separation of Concerns.
+- **TODO:** Create RootLayout and page components.
+
+## 2026-12-16 — Navigation component selection
+
+- **Did:** Compared navigation components.
+- **Options considered:** Link, NavLink.
+- **Decision & justification:** I chose NavLink
+  because it automatically detects active routes
+  and allows styling active navigation links.
+- **Concepts explained:** Client-side navigation,
+  active routes, Link, NavLink.
+- **TODO:** Implement header navigation.
+
+## 2026-12-16 — Navigation component selection
+
+- **Did:** Compared navigation components.
+- **Options considered:** Link, NavLink.
+- **Decision & justification:** I chose NavLink for
+  header navigation because it automatically detects
+  active routes and allows active-state styling.
+- **Concepts explained:** Client-side navigation,
+  active routes, Link, NavLink.
+- **TODO:** Style the navigation.
+
+## 2026-12-16 — Basic routing implementation
+
+- **Did:** Installed React Router, configured routes,
+  created RootLayout and page components, and
+  connected RouterProvider.
+- **Verification:**
+  - All five route scenarios verified manually.
+  - Production build passed.
+  - Oxlint: 0 warnings and 0 errors.
+  - Initial unit test passed.
+- **Concepts explained:** RouterProvider, props,
+  Named Imports, JSX, HTML entities, build,
+  linting, formatting, and Git diff.
+- **TODO:** Select the character API, define
+  TypeScript types, and implement data loading.

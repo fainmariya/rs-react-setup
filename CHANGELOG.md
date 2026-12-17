@@ -127,3 +127,45 @@
   linting, formatting, and Git diff.
 - **TODO:** Select the character API, define
   TypeScript types, and implement data loading.
+
+## 2026-12-17 — Loader organization
+
+- **Did:** Defined the loader organization.
+- **Options considered:** Inline loaders in router.tsx,
+  separate loaders directory.
+- **Decision & justification:** I chose a separate
+  loaders directory following the divide and conquer
+  principle.
+- **Concepts explained:** Data Loaders, Separation
+  of Concerns.
+- **TODO:** Implement catalog and character loaders.
+
+## 2026-12-17 — Character card component structure
+
+- **Did:** Defined the character card structure.
+- **Options considered:** Inline JSX, separate component.
+- **Decision & justification:** I chose a separate component
+  for separation of concerns, dedicated props typing,
+  and independent testing.
+- **Concepts explained:** Component composition, props,
+  Separation of Concerns.
+- **TODO:** Implement CharacterCard.
+
+## 2026-12-17 — Character API integration
+
+- **Did:** Integrated Rick & Morty API, defined TypeScript
+  interfaces, implemented API service and catalog loader,
+  connected the loader to React Router, and rendered
+  characters using CharacterCard.
+- **Options considered:** Rick & Morty API, Disney API,
+  PokéAPI.
+- **Decision & justification:** Selected Rick & Morty API,
+  suggested by the course. A separate justification
+  was declined by the student.
+- **Concepts explained:** REST API, interfaces, union types,
+  Promise, async/await, fetch, URLSearchParams,
+  LoaderFunctionArgs, destructuring, nullish coalescing,
+  useLoaderData, props, type reuse, JSX rendering.
+- **TODO:** Implement URL-based pagination, validate URL
+  parameters, handle empty search results, and implement
+  loading and error states.

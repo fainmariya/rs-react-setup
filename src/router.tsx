@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage';
 import { ItemPage } from './pages/ItemPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RootLayout } from './layouts/RootLayout';
+import { catalogLoader } from './loaders/catalog-loader';
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
       {
         element: <CatalogPage />,
         path: 'catalog',
+        loader: catalogLoader,
         children: [
           {
             path: ':id',

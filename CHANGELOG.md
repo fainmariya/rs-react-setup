@@ -169,3 +169,39 @@
 - **TODO:** Implement URL-based pagination, validate URL
   parameters, handle empty search results, and implement
   loading and error states.
+
+## 2026-12-18 — URL normalization strategy
+
+- **Did:** Compared URL normalization approaches.
+- **Options considered:** Loader-based normalization,
+  component-based normalization using useEffect.
+- **Decision & justification:** I chose loader-based
+  normalization because the API limits the number of
+  requests, and I want to avoid unnecessary requests.
+- **Concepts explained:** URL normalization, default
+  parameters, rate limiting, replace navigation.
+- **TODO:** Implement URL normalization in catalogLoader.
+
+## 2026-12-18 — Search strategy
+
+- **Did:** Compared search interaction approaches.
+- **Options considered:** Search on submit, live search
+  with debounce.
+- **Decision & justification:** I chose search on submit
+  to reduce unnecessary API requests due to rate limiting.
+- **Concepts explained:** Search on submit, live search,
+  debounce, rate limiting.
+- **TODO:** Implement the search form and reset pagination
+  when submitting a new search.
+
+  ## 2026-12-18 — URL-based pagination and search
+
+- **Did:** Implemented URL-based pagination, URL normalization, page parameter validation, search on submit, pagination reset, and search input synchronization with the URL. Manually verified search, pagination, and browser Back/Forward navigation.
+- **Options considered:** Link vs useSearchParams; loader-based vs component-based URL normalization; search on submit vs live search with debounce; useEffect vs component reset using key.
+- **Decision & justification:**
+  - Selected useSearchParams for pagination. A separate justification was not recorded.
+  - Selected loader-based URL normalization to avoid unnecessary API requests.
+  - Selected search on submit due to API rate limiting.
+  - Selected useEffect for search input synchronization. A separate justification has not yet been provided.
+- **Concepts explained:** URL-driven state, URL normalization, replace navigation, controlled inputs, form submission, preventDefault, useEffect, dependency array, browser history.
+- **TODO:** Implement character details, loading states, empty search results, out-of-range page handling, and error handling. Handling HTTP 429 was deferred by the student.

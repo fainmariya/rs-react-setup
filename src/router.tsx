@@ -6,6 +6,7 @@ import { ItemPage } from './pages/ItemPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RootLayout } from './layouts/RootLayout';
 import { catalogLoader } from './loaders/catalog-loader';
+import { itemLoader } from './loaders/item-loader';
 
 export const router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: ':id',
+            loader: itemLoader,
             element: <ItemPage />,
           },
         ],

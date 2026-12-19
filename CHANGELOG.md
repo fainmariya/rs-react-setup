@@ -182,26 +182,34 @@
   parameters, rate limiting, replace navigation.
 - **TODO:** Implement URL normalization in catalogLoader.
 
-## 2026-12-18 — Search strategy
+## 2026-12-19 — Search form refactoring
 
-- **Did:** Compared search interaction approaches.
-- **Options considered:** Search on submit, live search
-  with debounce.
-- **Decision & justification:** I chose search on submit
-  to reduce unnecessary API requests due to rate limiting.
-- **Concepts explained:** Search on submit, live search,
-  debounce, rate limiting.
-- **TODO:** Implement the search form and reset pagination
-  when submitting a new search.
+- **Did:** Refactored search into a separate SearchForm component, replaced useEffect with key-based state reset, and resolved all lint errors and warnings. Verified search, pagination, and Back/Forward navigation. Formatting, lint, production build, and the existing unit test passed.
+- **Options considered:** State synchronization using useEffect vs a separate component with a key.
+- **Decision & justification:** Reconsidered the previous useEffect approach due to the set-state-in-effect lint error. Selected a separate SearchForm component with a key to resolve the lint error and reduce the size of CatalogPage.
+- **Concepts explained:** Component composition, separation of concerns, callback props, function types, local state, component identity, key-based state reset, remounting, regression testing.
+- **TODO:** Implement character details, loading states, empty search results, out-of-range page handling, error handling, and comprehensive unit and E2E tests.
 
-  ## 2026-12-18 — URL-based pagination and search
+## 2026-12-19 — Character ID validation and error handling
 
-- **Did:** Implemented URL-based pagination, URL normalization, page parameter validation, search on submit, pagination reset, and search input synchronization with the URL. Manually verified search, pagination, and browser Back/Forward navigation.
-- **Options considered:** Link vs useSearchParams; loader-based vs component-based URL normalization; search on submit vs live search with debounce; useEffect vs component reset using key.
-- **Decision & justification:**
-  - Selected useSearchParams for pagination. A separate justification was not recorded.
-  - Selected loader-based URL normalization to avoid unnecessary API requests.
-  - Selected search on submit due to API rate limiting.
-  - Selected useEffect for search input synchronization. A separate justification has not yet been provided.
-- **Concepts explained:** URL-driven state, URL normalization, replace navigation, controlled inputs, form submission, preventDefault, useEffect, dependency array, browser history.
-- **TODO:** Implement character details, loading states, empty search results, out-of-range page handling, and error handling. Handling HTTP 429 was deferred by the student.
+- **Did:** Started implementing itemLoader and character ID validation.
+- **Options considered:** throw new Response() vs throw new Error().
+- **Decision & justification:** Selected throw new Response() to distinguish errors using HTTP status codes.
+- **Concepts explained:** Dynamic route parameters, numeric conversion, ID validation, HTTP status codes, Response, ErrorBoundary.
+- **TODO:** Complete itemLoader, connect it to the dynamic route, and handle invalid IDs, missing characters, and API errors.
+
+## 2026-12-19 — Character card navigation strategy
+
+- **Did:** Compared navigation approaches for opening character details.
+- **Options considered:** Link vs useNavigate.
+- **Decision & justification:** Selected Link because it provides semantic navigation, built-in accessibility, and simpler, more maintainable code without additional event handlers.
+- **Concepts explained:** Declarative navigation, imperative navigation, accessibility, query parameter preservation.
+- **TODO:** Implement clickable character cards and close navigation while preserving search and pagination parameters.
+
+## 2026-12-19 — Master-detail routing implementation
+
+- **Did:** Implemented itemLoader, character details rendering, clickable character cards, and close navigation with query parameter preservation.
+- **Options considered:** Link vs useNavigate.
+- **Decision & justification:** Used Link for opening and closing character details according to the previously selected navigation strategy.
+- **Concepts explained:** Dynamic route parameters, nested routes, loader data, declarative navigation, and query parameter preservation.
+- **TODO:** Implement loading states, error handling, empty search results, and side-by-side master-detail layout.

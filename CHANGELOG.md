@@ -213,3 +213,19 @@
 - **Decision & justification:** Used Link for opening and closing character details according to the previously selected navigation strategy.
 - **Concepts explained:** Dynamic route parameters, nested routes, loader data, declarative navigation, and query parameter preservation.
 - **TODO:** Implement loading states, error handling, empty search results, and side-by-side master-detail layout.
+
+## 2026-12-19 — Loading component structure
+
+- **Did:** Compared approaches to implementing loading states.
+- **Options considered:** Inline fallback vs separate reusable Loading component.
+- **Decision & justification:** Selected a separate Loading component to separate responsibilities and make testing and maintenance easier.
+- **Concepts explained:** HydrateFallback, initial loading, component reusability, separation of concerns.
+- **TODO:** Implement Loading component and connect it to React Router.
+
+## 2026-12-19 — Loading states and pagination refactoring
+
+- **Did:** Implemented reusable Loading component, connected hydrateFallbackElement, added navigation loading states using useNavigation, and extracted Pagination into a separate component.
+- **Options considered:** Inline pagination vs separate Pagination component.
+- **Decision & justification:** Selected a separate Pagination component after reaching the max-lines-per-function limit in CatalogPage. This justification was proposed during the discussion.
+- **Concepts explained:** Initial loading, navigation states, conditional rendering, block scope, semantic HTML, React Fragment, callback props, and separation of concerns.
+- **TODO:** Implement error handling, empty search results, and responsive master-detail layout.

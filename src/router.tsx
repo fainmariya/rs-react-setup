@@ -7,6 +7,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { RootLayout } from './layouts/RootLayout';
 import { catalogLoader } from './loaders/catalog-loader';
 import { itemLoader } from './loaders/item-loader';
+import { Loading } from './components/Loading';
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
         element: <CatalogPage />,
         path: 'catalog',
         loader: catalogLoader,
+        hydrateFallbackElement: <Loading />,
         children: [
           {
             path: ':id',

@@ -229,3 +229,19 @@
 - **Decision & justification:** Selected a separate Pagination component after reaching the max-lines-per-function limit in CatalogPage. This justification was proposed during the discussion.
 - **Concepts explained:** Initial loading, navigation states, conditional rendering, block scope, semantic HTML, React Fragment, callback props, and separation of concerns.
 - **TODO:** Implement error handling, empty search results, and responsive master-detail layout.
+
+## 2026-12-19 — API error handling strategy
+
+- **Did:** Compared approaches to handling HTTP errors.
+- **Options considered:** Response vs custom Error class.
+- **Decision & justification:** Selected Response. Consistency with itemLoader and reduced complexity were discussed as benefits; no separate justification was provided.
+- **Concepts explained:** HTTP status preservation, error propagation, network errors.
+- **TODO:** Preserve HTTP status codes and implement error boundaries.
+
+## 2026-12-20 — UI styling and shared layout
+
+- **Did:** Styled Home, Catalog, About, and Not Found pages. Implemented responsive character cards, search controls, pagination, a sticky character details panel, and a shared footer. Added GitHub and RS School links. Refactored repeated architecture cards using array mapping.
+- **Options considered:** Separate page-specific footer vs shared footer; limited visible character cards vs sticky details panel; decorative Home banner vs minimal layout.
+- **Decision & justification:** Reused the existing author section as a shared footer to avoid duplication. Removed the decorative Home banner and selected a graphite footer background for the Home page. Accepted the sticky details panel without reducing the number of displayed characters. No separate design justification was provided.
+- **Concepts explained:** Responsive layout, CSS Grid, Flexbox, sticky positioning, BEM modifiers, useLocation, shared layouts, DRY.
+- **TODO:** Implement unit tests, verify coverage, implement E2E tests, deploy the application, and prepare the Pull Request.

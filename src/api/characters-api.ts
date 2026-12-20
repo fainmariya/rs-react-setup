@@ -9,8 +9,19 @@ export async function getCharacters(page: number, name: string): Promise<Charact
   });
   const url = `${BASE_URL}/character?${urlParams}`;
   const response = await fetch(url);
+  if (response.status === 404) {
+    return {
+      info: {
+        count: 0,
+        pages: 0,
+        next: null,
+        prev: null,
+      },
+      results: [],
+    };
+  }
   if (!response.ok) {
-    throw new Error('Failed to fetch characters');
+    throw new Response('Failed to fetch character', { status: response.status });
   }
   const data: CharactersResponse = await response.json();
 
@@ -20,7 +31,7 @@ export async function getCharacterById(id: number): Promise<Character> {
   const url = `${BASE_URL}/character/${id}`;
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error('Failed to fetch characters');
+    throw new Response('Failed to fetch character', { status: response.status });
   }
   const data: Character = await response.json();
 

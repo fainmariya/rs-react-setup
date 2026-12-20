@@ -1,0 +1,85 @@
+.about__hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 30px 24px;
+}
+
+.about__eyebrow {
+  margin: 0 0 20px;
+  color: #73757c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.about__title {
+  margin: 0 0 24px;
+  font-size: clamp(30px, 5vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+.about__title span {
+  color: #ffad00;
+}
+
+.about__description {
+  max-width: 720px;
+  margin: 0;
+  color: #73757c;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about__architecture {
+  background-color: #252830;
+  color: #fff;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+.about__card {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background-color: #383b42;
+}
+
+.about__card span {
+  color: #ffad00;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.about__card h2 {
+  margin: 16px 0 12px;
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+
+.about__card p {
+  margin: 0;
+  color: #b5b7bf;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.about__eyebrow {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

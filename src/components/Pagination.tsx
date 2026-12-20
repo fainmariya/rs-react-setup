@@ -1,3 +1,4 @@
+import './Pagination.css';
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -5,15 +6,27 @@ interface PaginationProps {
 }
 export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   return (
-    <nav>
-      <button disabled={currentPage <= 1} onClick={() => onPageChange(currentPage - 1)}>
-        Previous
+    <nav className="pagination" aria-label="Pagination">
+      <button
+        className="pagination__button"
+        disabled={currentPage <= 1}
+        onClick={() => onPageChange(currentPage - 1)}
+      >
+        ← Previous
       </button>
-      <span>{currentPage}</span>
-      <span>/</span>
-      <span>{totalPages}</span>
-      <button disabled={currentPage >= totalPages} onClick={() => onPageChange(currentPage + 1)}>
-        Next
+
+      <span className="pagination__counter">
+        <span className="pagination__current">{currentPage}</span>
+        <span className="pagination__separator">/</span>
+        <span>{totalPages}</span>
+      </span>
+
+      <button
+        className="pagination__button"
+        disabled={currentPage >= totalPages}
+        onClick={() => onPageChange(currentPage + 1)}
+      >
+        Next →
       </button>
     </nav>
   );

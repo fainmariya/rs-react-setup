@@ -8,6 +8,7 @@ import { RootLayout } from './layouts/RootLayout';
 import { catalogLoader } from './loaders/catalog-loader';
 import { itemLoader } from './loaders/item-loader';
 import { Loading } from './components/Loading';
+import { RouteError } from './components/RouteError';
 
 export const router = createBrowserRouter([
   {
@@ -19,11 +20,13 @@ export const router = createBrowserRouter([
         path: 'catalog',
         loader: catalogLoader,
         hydrateFallbackElement: <Loading />,
+        errorElement: <RouteError />,
         children: [
           {
             path: ':id',
             loader: itemLoader,
             element: <ItemPage />,
+            errorElement: <RouteError />,
           },
         ],
       },

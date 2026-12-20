@@ -1,0 +1,64 @@
+.home__hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.home__eyebrow {
+  margin: 0 0 24px;
+  margin-bottom: 20px;
+  color: #73757c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.home__title {
+  max-width: 1000px;
+  margin: 0 0 32px;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.home__title span {
+  color: #ffad00;
+}
+
+.home__description {
+  max-width: 620px;
+  margin: 0 0 36px;
+  color: #73757c;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.home__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 16px 28px;
+  border-radius: 6px;
+  background-color: #ffad00;
+  color: #252830;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.home__button:hover {
+  background-color: #ffc044;
+}
+
+@media (max-width: 768px) {
+  .home__hero {
+    padding: 64px 24px;
+  }
+
+  .home__description {
+    font-size: 16px;
+  }
+}

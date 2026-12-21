@@ -245,3 +245,44 @@
 - **Decision & justification:** Reused the existing author section as a shared footer to avoid duplication. Removed the decorative Home banner and selected a graphite footer background for the Home page. Accepted the sticky details panel without reducing the number of displayed characters. No separate design justification was provided.
 - **Concepts explained:** Responsive layout, CSS Grid, Flexbox, sticky positioning, BEM modifiers, useLocation, shared layouts, DRY.
 - **TODO:** Implement unit tests, verify coverage, implement E2E tests, deploy the application, and prepare the Pull Request.
+
+## 2026-12-20 — Unit testing strategy
+
+- **Did:** Reviewed the existing testing configuration and compared routing testing approaches.
+- **Options considered:** Mock Router Hooks vs createMemoryRouter.
+- **Decision & justification:** Selected createMemoryRouter because the task requires verifying not only function calls but also actual route changes and the rendering of the corresponding data.
+- **Concepts explained:** Vitest, React Testing Library, jsdom, coverage, router mocking, in-memory routing.
+- **TODO:** Configure the test router, mock network requests, and implement routing, pagination, and master-detail tests.
+
+## 2026-12-20 — Shared route configuration
+
+- **Did:** Compared approaches to sharing routes between the application and tests.
+- **Options considered:** Duplicate route definitions vs shared route configuration.
+- **Decision & justification:** Selected shared route configuration. DRY and consistency between application and test routes were discussed.
+- **Concepts explained:** Route objects, DRY, separation of concerns.
+- **TODO:** Extract route definitions into a separate module.
+
+## 2026-12-20 — Network mocking strategy
+
+- **Did:** Compared network mocking approaches.
+- **Options considered:** Mock API functions vs mock fetch.
+- **Decision & justification:** Selected mock fetch because it allows broader code coverage while testing the actual API functions and loaders.
+- **Concepts explained:** Network mocking, test isolation, HTTP responses.
+- **TODO:** Prepare mock character data and implement routing tests.
+
+## 2026-12-21 — Unit testing implementation
+
+- **Did:** Implemented routing, pagination, search, master-detail,
+  and error handling tests using Vitest and React Testing Library.
+  All 10 tests passed.
+- **Options considered:** Inline setup vs reusable test helper;
+  grouped tests vs standalone tests.
+- **Decision & justification:** Selected a reusable render helper.
+  Used standalone tests to resolve the function length lint warning.
+- **Concepts explained:** Test isolation, fixtures, network mocking,
+  createMemoryRouter, asynchronous queries, waitFor, assertions,
+  and code coverage.
+- **Coverage:** Statements 88.07%, branches 69.35%,
+  functions 96.29%, lines 88.07%.
+- **TODO:** Implement E2E tests, deploy the application,
+  and prepare the Pull Request.

@@ -17,7 +17,6 @@ export const rick: Character = {
     url: '',
   },
 };
-
 export const morty: Character = {
   ...rick,
   id: 2,

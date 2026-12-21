@@ -286,3 +286,31 @@
   functions 96.29%, lines 88.07%.
 - **TODO:** Implement E2E tests, deploy the application,
   and prepare the Pull Request.
+
+## 2026-12-21 — E2E testing strategy
+
+- **Did:** Compared E2E testing approaches.
+- **Options considered:** Inline tests vs Page Object Model;
+  real API vs mocked API.
+- **Decision & justification:** Inline tests and mocked API,
+  considering the small project size and frequent API
+  request limitations.
+- **Concepts explained:** E2E testing, browser automation,
+  network interception, test reliability.
+- **TODO:** Implement pagination, master-detail, search,
+  and 404 E2E scenarios.
+
+  ## 2026-12-21 — E2E testing implementation
+
+- **Did:** Implemented Playwright E2E tests covering
+  pagination, master-detail navigation, search,
+  and the 404 page. All 5 tests passed.
+- **Options considered:** Inline tests vs Page Object Model;
+  real API vs mocked API; repeated mocking vs shared helper.
+- **Decision & justification:** Selected inline tests
+  and mocked API due to the small project size
+  and API rate limits. Used a shared mock helper.
+- **Concepts explained:** Browser automation, network
+  interception, route.fulfill, locators, automatic
+  waiting, URL assertions, and test isolation.
+- **TODO:** Final verification, deployment, and Pull Request.

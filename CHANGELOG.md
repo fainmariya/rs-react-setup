@@ -314,3 +314,11 @@
   interception, route.fulfill, locators, automatic
   waiting, URL assertions, and test isolation.
 - **TODO:** Final verification, deployment, and Pull Request.
+
+## 2026-12-21 — Production deployment
+
+- **Did:** Deployed the application to Netlify.
+  Verified direct access to nested routes and page reload.
+- **Concepts explained:** Production build and SPA fallback.
+- **Deployment:** https://remarkable-cuchufli-f167cd.netlify.app/
+- **TODO:** Create Pull Request and submit the task.

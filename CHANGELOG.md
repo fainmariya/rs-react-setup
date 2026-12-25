@@ -15,3 +15,29 @@
 - Considered a normalized object, but decided that an
   array is sufficient for a small Mini-shop.
 - Product lookup by ID has O(n) complexity.
+
+### Product data source
+
+- Chose FakeStore API instead of local JSON to practice
+  API requests, loading states and error handling.
+
+  ### Store architecture
+
+- Initially considered two separate Zustand stores
+  for products and cart.
+- Reconsidered the decision and chose a single store
+  with separate logical sections for products and cart.
+- A single store simplifies access to product prices
+  and cart quantities when calculating cart totals.
+- Selective subscriptions will prevent unnecessary
+  re-renders when unrelated state changes.
+- Cart persistence will be implemented by saving
+  only the cart portion of the store.
+
+  ### Product catalog
+
+- Implemented product loading from FakeStore API
+  through the Zustand store.
+- Created ProductList and ProductCard components.
+- Used selective subscriptions to read store state.
+- Added local product images and loading/error states.

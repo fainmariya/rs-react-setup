@@ -18,19 +18,16 @@ export function Cart(props: CartProps) {
   if (!props.isOpen) {
     return null;
   }
-
   return (
     <div className={styles.overlay}>
       <section className={styles.drawer}>
         <button type="button" onClick={props.onClose}>
           Close
         </button>
-
         <p>Total items: {totalQuantity}</p>
         <p>Total price: ${totalPrice.toFixed(2)}</p>
         {cart.map((item) => {
           const product = products.find((p) => p.id === item.id);
-
           if (!product) {
             return null;
           }
@@ -41,7 +38,6 @@ export function Cart(props: CartProps) {
                 Product: {item.id} Quantity: {item.quantity}
               </p>
               <img src={imagePath} alt={product.title} className={styles.productImage} />
-              <p></p>
               <button type="button" onClick={() => addItem(item.id)}>
                 Add to Cart
               </button>

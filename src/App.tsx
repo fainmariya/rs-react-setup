@@ -9,14 +9,19 @@
 import { ProductList } from './components/ProductList/ProductList';
 import { Cart } from './components/Cart/Cart';
 import { useState } from 'react';
+import { useTheme } from './context/useTheme';
 
 export function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   return (
-    <main>
+    <main data-theme={theme}>
       <h1>Mini-shop — start here</h1>
       <button type="button" onClick={() => setIsCartOpen(true)}>
         Open Cart
+      </button>
+      <button type="button" onClick={toggleTheme}>
+        {theme}
       </button>
       <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <ProductList />

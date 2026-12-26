@@ -6,13 +6,19 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
-import { ProductList } from './components/ProductList';
+import { ProductList } from './components/ProductList/ProductList';
+import { Cart } from './components/Cart/Cart';
+import { useState } from 'react';
 
 export function App() {
+  const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <main>
       <h1>Mini-shop — start here</h1>
-
+      <button type="button" onClick={() => setIsCartOpen(true)}>
+        Open Cart
+      </button>
+      <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <ProductList />
     </main>
   );

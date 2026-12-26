@@ -41,3 +41,10 @@
 - Created ProductList and ProductCard components.
 - Used selective subscriptions to read store state.
 - Added local product images and loading/error states.
+
+### Cart quantity behavior
+
+- When decreasing quantity to zero, the item is removed.
+- Reuse the existing removeItem action to avoid
+  duplicating business logic.
+- Reuse addItem to increase an existing item's quantity.

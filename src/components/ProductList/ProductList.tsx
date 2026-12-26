@@ -1,6 +1,6 @@
-import { useShopState } from '../store/shop-store';
+import { useShopState } from '../../store/shop-store';
 import { useEffect } from 'react';
-import { ProductCard } from './ProductCard';
+import { ProductCard } from '../ProductCard/ProductCard';
 
 export function ProductList() {
   const productList = useShopState((state) => state.products);

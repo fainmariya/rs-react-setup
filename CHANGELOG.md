@@ -48,3 +48,18 @@
 - Reuse the existing removeItem action to avoid
   duplicating business logic.
 - Reuse addItem to increase an existing item's quantity.
+
+## 2026-12-26 — Cart Persistence
+
+- **Did:** Implemented cart persistence using Zustand persist
+  middleware and localStorage.
+- **Options considered:** Zustand persist middleware vs a custom
+  hook for localStorage synchronization.
+- **Decision & justification:** Chose Zustand persist because
+  it requires less code and automatically saves and restores state.
+- **Concepts explained:** Middleware, localStorage, rehydration,
+  and partialize for persisting only the cart.
+- **Verification:** Confirmed that cart items and quantities
+  are preserved after a page reload.
+- **TODO:** Verify cart persistence during navigation and
+  add automated tests.

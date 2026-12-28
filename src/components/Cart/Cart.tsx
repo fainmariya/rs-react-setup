@@ -1,12 +1,33 @@
 import { useShopState } from '../../store/shop-store';
-import { selectTotalQuantity } from '../../store/shop-selectors';
-import { selectTotalPrice } from '../../store/shop-selectors';
+import { selectTotalQuantity, selectTotalPrice } from '../../store/shop-selectors';
+
 import styles from './Cart.module.css';
 
 type CartProps = {
   isOpen: boolean;
   onClose: () => void;
 };
+function CartTotal() {
+  const totalPrice = useShopState(selectTotalPrice);
+  const totalQuantity = useShopState(selectTotalQuantity);
+  const isLoading = useShopState((state) => state.isLoading);
+  const error = useShopState((state) => state.error);
+  const hasProducts = useShopState((state) => state.products.length > 0);
+
+  if (totalQuantity > 0 && !hasProducts) {
+    if (isLoading) {
+      return <p>Loading cart items...</p>;
+    }
+
+    if (error) {
+      return <p role="alert">{error}</p>;
+    }
+
+    return <p>Product information unavailable</p>;
+  }
+
+  return <p>Total price: ${totalPrice.toFixed(2)}</p>;
+}
 export function Cart(props: CartProps) {
   const cart = useShopState((state) => state.cart);
   const products = useShopState((state) => state.products);
@@ -14,7 +35,7 @@ export function Cart(props: CartProps) {
   const addItem = useShopState((state) => state.addItem);
   const decreaseQuantity = useShopState((state) => state.decreaseQuantity);
   const totalQuantity = useShopState(selectTotalQuantity);
-  const totalPrice = useShopState(selectTotalPrice);
+
   if (!props.isOpen) {
     return null;
   }
@@ -26,7 +47,7 @@ export function Cart(props: CartProps) {
         </button>
         <h2>Your Cart</h2>
         <p>Total items: {totalQuantity}</p>
-        <p>Total price: ${totalPrice.toFixed(2)}</p>
+        <CartTotal />
         {cart.map((item) => {
           const product = products.find((p) => p.id === item.id);
           if (!product) {

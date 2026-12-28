@@ -71,6 +71,11 @@ test('preserves cart during navigation', async ({ page }) => {
   await page.getByRole('link', { name: 'Home' }).click();
   await expect(page.getByRole('heading', { name: 'Welcome to MiniShop' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Close', exact: true })).not.toBeVisible();
+  await page.getByRole('button', { name: 'Open Cart' }).click();
+
+  await expect(page.getByText('Total items: 1', { exact: true })).toBeVisible();
+
+  await expect(page.getByText('Total price: $20.00', { exact: true })).toBeVisible();
 });
 test('persists cart after reload', async ({ page }) => {
   const product = page.getByRole('article').filter({
@@ -89,4 +94,18 @@ test('persists cart after reload', async ({ page }) => {
   await expect(page.getByText('Total items: 1', { exact: true })).toBeVisible();
 
   await expect(page.getByText('Total price: $20.00', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+
+  await page.getByRole('link', { name: 'Home' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Welcome to MiniShop' })).toBeVisible();
+
+  await page.reload();
+
+  await page.getByRole('button', { name: 'Open Cart' }).click();
+  await expect(page.getByText('Total items: 1', { exact: true })).toBeVisible();
+
+  await expect(page.getByText('Total price: $20.00', { exact: true })).toBeVisible();
+
+  await expect(page.getByRole('img', { name: 'Test Backpack', exact: true })).toBeVisible();
 });

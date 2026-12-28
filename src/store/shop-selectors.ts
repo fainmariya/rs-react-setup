@@ -6,7 +6,7 @@ export const selectTotalQuantity = (state: ShopState): number => {
 export const selectTotalPrice = (state: ShopState): number => {
   return (
     state.cart.reduce((acc, item) => {
-      const product = state.products.find((product) => product.id === item.id);
+      const product = state.products.find((catalogProduct) => catalogProduct.id === item.id);
       if (!product) {
         return acc;
       }

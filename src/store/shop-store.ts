@@ -14,6 +14,15 @@ export interface ShopState {
   removeItem: (id: number) => void;
   decreaseQuantity: (id: number) => void;
 }
+function addItemToCart(cart: CartItem[], id: number): CartItem[] {
+  const existingItem = cart.find((item) => item.id === id);
+
+  if (existingItem) {
+    return cart.map((item) => (item.id === id ? { ...item, quantity: item.quantity + 1 } : item));
+  }
+
+  return [...cart, { id, quantity: 1 }];
+}
 export const useShopState = create<ShopState>()(
   persist(
     (set, get) => ({
@@ -34,27 +43,15 @@ export const useShopState = create<ShopState>()(
         }
       },
       addItem(id) {
-        set((state) => {
-          const existingItem = state.cart.find((item) => item.id === id);
-          if (existingItem) {
-            return {
-              cart: state.cart.map((item) =>
-                item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
-              ),
-            };
-          }
-
-          return {
-            cart: [...state.cart, { id, quantity: 1 }],
-          };
-        });
+        set((state) => ({
+          cart: addItemToCart(state.cart, id),
+        }));
       },
       removeItem(id) {
         set((state) => ({
           cart: state.cart.filter((item) => item.id !== id),
         }));
       },
-
       decreaseQuantity(id) {
         const existingItem = get().cart.find((item) => item.id === id);
         if (!existingItem) {

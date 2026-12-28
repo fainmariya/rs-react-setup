@@ -16,7 +16,7 @@ beforeEach(() => {
   useShopState.persist.clearStorage();
 });
 
-describe('Shop store', () => {
+describe('Shop store: cart actions', () => {
   it('adds a new item to the cart', () => {
     useShopState.getState().addItem(1);
 
@@ -60,6 +60,9 @@ describe('Shop store', () => {
 
     expect(useShopState.getState().cart).toEqual([{ id: 1, quantity: 1 }]);
   });
+});
+
+describe('Shop store: product loading', () => {
   it('loads products successfully', async () => {
     const mockProducts: Product[] = [
       {

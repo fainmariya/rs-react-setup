@@ -6,25 +6,14 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
-import { ProductList } from './components/ProductList/ProductList';
-import { Cart } from './components/Cart/Cart';
-import { useState } from 'react';
-import { useTheme } from './context/useTheme';
+import { ThemeProvider } from './context/ThemeProvider';
+import { RouterProvider } from 'react-router/dom';
+import { router } from './router';
 
 export function App() {
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   return (
-    <main data-theme={theme}>
-      <h1>Mini-shop — start here</h1>
-      <button type="button" onClick={() => setIsCartOpen(true)}>
-        Open Cart
-      </button>
-      <button type="button" onClick={toggleTheme}>
-        {theme}
-      </button>
-      <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-      <ProductList />
-    </main>
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
   );
 }

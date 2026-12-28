@@ -1,18 +1,16 @@
-export interface CartDrawerProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-export function CartDrawer(props: CartDrawerProps) {
-  if (!props.isOpen) {
-    return null;
-  }
+import { useState } from 'react';
+import { Cart } from '../Cart/Cart';
+
+export function CartDrawer() {
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   return (
-    <aside>
-      <h2>Your Cart</h2>
-      <button type="button" onClick={props.onClose}>
-        Close
+    <>
+      <button type="button" onClick={() => setIsCartOpen(true)}>
+        Open Cart
       </button>
-    </aside>
+
+      <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+    </>
   );
 }

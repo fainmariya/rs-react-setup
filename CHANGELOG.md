@@ -63,3 +63,47 @@
   are preserved after a page reload.
 - **TODO:** Verify cart persistence during navigation and
   add automated tests.
+
+## 2026-12-27 — Routing and shared layout
+
+- **Did:** Integrated React Router, created nested routes,
+  RootLayout, HomePage and CatalogPage. Added navigation
+  with NavLink and automatic cart closing on route changes.
+- **Options considered:** React Router, TanStack Router,
+  and navigation without a router.
+- **Decision & justification:** Chose React Router because
+  of previous experience in Task 2 and faster implementation.
+  Kept App.tsx as the root component for application providers.
+- **Concepts explained:** Nested routes, Outlet, NavLink,
+  useLocation, useEffect, createMemoryRouter and
+  Separation of Concerns.
+- **Verification:** Cart contents and theme persist during
+  navigation. Updated the existing smoke test for routing.
+- **TODO:** Expand unit tests, check coverage and implement
+  Playwright E2E tests.
+
+  ## 2026-12-27 — Context vs Zustand rationale
+
+- **Decision & justification:** Context API was chosen for
+  the theme because it changes infrequently and represents
+  a shared UI setting.
+
+  Zustand was chosen for the shopping cart because its state
+  changes frequently. Selectors enable selective subscriptions,
+  while persist middleware supports cart persistence.
+
+- **Concepts explained:** Context consumers, selective
+  subscriptions, re-rendering, state management and
+  middleware.
+
+  ## 2026-12-28 — Unit and component testing
+
+- **Did:** Implemented 26 tests covering Zustand actions,
+  selectors, Theme Context and React components.
+- **Concepts explained:** AAA pattern, test independence,
+  mocking API requests, renderHook, act, fireEvent,
+  asynchronous queries and coverage.
+- **Verification:** All 26 tests passed.
+- **Coverage:** Statements 86.32%, Branches 70.58%,
+  Functions 84.90%, Lines 83.83%.
+- **TODO:** Implement Playwright E2E tests.

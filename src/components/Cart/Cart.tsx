@@ -34,9 +34,10 @@ export function Cart(props: CartProps) {
           const imagePath = `${import.meta.env.BASE_URL}images/cart/product-${String(item.id).padStart(2, '0')}.webp`;
           return (
             <div key={item.id} className={styles.cartItem}>
-              <p>
-                Product: {item.id} Quantity: {item.quantity}
-              </p>
+              <p>Product: {product.title}</p>
+              <p>Quantity: {item.quantity}</p>
+              <p>Unit price: ${product.price.toFixed(2)}</p>
+              <p>Subtotal: ${(product.price * item.quantity).toFixed(2)}</p>
               <img src={imagePath} alt={product.title} className={styles.productImage} />
               <button type="button" onClick={() => addItem(item.id)}>
                 Add to Cart

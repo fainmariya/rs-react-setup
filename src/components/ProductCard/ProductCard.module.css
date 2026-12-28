@@ -1,0 +1,49 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 0 20px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.image {
+  order: -1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--image-background);
+}
+
+.title {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 0 20px;
+}
+
+.price {
+  padding: 0 20px;
+  font-size: 16px;
+  color: var(--muted-color);
+}
+
+.button {
+  margin: auto 20px 0;
+  background: var(--accent-color);
+  color: var(--accent-text);
+  border-color: var(--accent-color);
+  min-height: 44px;
+  letter-spacing: 0.5px;
+}
+.cartStatus {
+  min-height: 18px;
+  margin: 0 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--accent-color);
+}

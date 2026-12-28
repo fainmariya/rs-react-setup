@@ -107,3 +107,18 @@
 - **Coverage:** Statements 86.32%, Branches 70.58%,
   Functions 84.90%, Lines 83.83%.
 - **TODO:** Implement Playwright E2E tests.
+
+### E2E Testing Strategy
+
+- Chose standard Playwright spec files instead of Page Object Model to keep tests simple and maintainable for a small application.
+- Chose API mocking with `page.route()` to ensure stable, deterministic tests independent of external API availability.
+- E2E tests will run against the production build using Vite preview.
+
+### E2E Testing
+
+- Implemented Playwright tests for adding products,
+  updating cart quantities and recalculating totals.
+- Verified cart persistence across navigation and page reload.
+- Verified theme switching and preservation during navigation.
+- Updated the smoke test.
+- All 6 E2E tests passed against the production build.

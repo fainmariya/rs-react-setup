@@ -1,6 +1,7 @@
 import { useShopState } from '../../store/shop-store';
 import { useEffect } from 'react';
 import { ProductCard } from '../ProductCard/ProductCard';
+import styles from './ProductList.module.css';
 
 export function ProductList() {
   const productList = useShopState((state) => state.products);
@@ -18,8 +19,8 @@ export function ProductList() {
   }
   return (
     <>
-      <p>Products: {productList.length}</p>;
-      <section>
+      <p className={styles.count}>Products: {productList.length}</p>
+      <section className={styles.grid}>
         {productList.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

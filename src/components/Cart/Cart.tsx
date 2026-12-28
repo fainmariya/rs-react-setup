@@ -24,6 +24,7 @@ export function Cart(props: CartProps) {
         <button type="button" onClick={props.onClose}>
           Close
         </button>
+        <h2>Your Cart</h2>
         <p>Total items: {totalQuantity}</p>
         <p>Total price: ${totalPrice.toFixed(2)}</p>
         {cart.map((item) => {

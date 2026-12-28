@@ -122,3 +122,12 @@
 - Verified theme switching and preservation during navigation.
 - Updated the smoke test.
 - All 6 E2E tests passed against the production build.
+
+### UI Styling
+
+- Chose Premium Minimalism for its clean appearance,
+  neutral color palette and emphasis on product photography.
+- Used CSS Modules for component-level styles and CSS
+  custom properties for shared light and dark theme colors.
+- Added responsive layouts for desktop, tablet and mobile.
+- Preserved the existing application logic and architecture.
